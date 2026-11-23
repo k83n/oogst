@@ -2445,5 +2445,15 @@
     "show": "The Line of Best Fit",
     "episode": "The Friday Dispatch | The week in music from Best Fit",
     "beeld": "https://substackcdn.com/image/fetch/$s_!FfYs!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd6c2a04e-5917-4d6e-aa35-7c83421095c3_1200x800.webp"
+  },
+  {
+    "path": "movies-update-nyt/2026-11-20.html",
+    "slug": "movies-update-nyt",
+    "datum": "2026-11-20",
+    "geoogst": "2026-11-23",
+    "type": "kijktips",
+    "domein": "film",
+    "show": "Movies Update (The New York Times)",
+    "episode": "Movies Update: Robert Pattinson stirs things up"
   }
 ]
