@@ -2455,5 +2455,16 @@
     "domein": "film",
     "show": "Movies Update (The New York Times)",
     "episode": "Movies Update: Robert Pattinson stirs things up"
+  },
+  {
+    "path": "empire/2026-11-20.html",
+    "slug": "empire",
+    "datum": "2026-11-20",
+    "geoogst": "2026-11-23",
+    "type": "kijktips",
+    "domein": "film games",
+    "show": "The Empire Film Podcast",
+    "episode": "For Your Ears Only (ft. Kieran Culkin)",
+    "beeld": "https://studio-podplay.imgix.net/img/957d0590187dbae2b3fc418b6e0c7193.png?auto=compress&h=1500&w=1500&s=6a762a9b020795352cb68f92dbc69062"
   }
 ]
