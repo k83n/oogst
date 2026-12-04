@@ -2640,5 +2640,16 @@
     "show": "The Filmcast",
     "episode": "Ep. 903 - Paper Tiger",
     "beeld": "https://audioboom.com/i/38227180.jpg"
+  },
+  {
+    "path": "the-watch/2026-11-30.html",
+    "slug": "the-watch",
+    "datum": "2026-11-30",
+    "geoogst": "2026-12-04",
+    "type": "kijktips",
+    "domein": "tv",
+    "show": "The Watch",
+    "episode": "‘Star Wars: Starfighter’ Trailer and ‘The Lowdown’ Season 2 Finale. Plus, Netflix Signs Michael De Luca and Pamela Abdy.",
+    "beeld": "https://megaphone-images.spotifycdn.com/podcasts/f78d6b50-7837-11ea-9c78-731a047fd120/image/e73516d5ca8cbb7c529b079efe0580b2.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress"
   }
 ]
