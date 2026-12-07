@@ -2661,5 +2661,16 @@
     "domein": "muziek",
     "show": "Opgedoken",
     "episode": "Zeven platen van de zomer van 2023, en een die je nog niet draaide"
+  },
+  {
+    "path": "loud-and-quiet/2026-12-04.html",
+    "slug": "loud-and-quiet",
+    "datum": "2026-12-04",
+    "geoogst": "2026-12-07",
+    "type": "muziek",
+    "domein": "muziek",
+    "show": "The Loud And Quiet Podcast",
+    "episode": "L&Q Weekly",
+    "beeld": "https://substackcdn.com/image/fetch/$s_!wW5g!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa314a58f-f21e-4b01-9086-e4388729b385_800x622.jpeg"
   }
 ]
