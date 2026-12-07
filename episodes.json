@@ -2703,7 +2703,8 @@
     "type": "kijktips",
     "domein": "film",
     "show": "Movies Update (The New York Times)",
-    "episode": "Movies Update: The best of 2026"
+    "episode": "Movies Update: The best of 2026",
+    "beeld": "https://static01.nyt.com/email-images/newsletters/padded-logos/MoviesUpdate.png"
   },
   {
     "path": "empire/2026-12-04.html",
