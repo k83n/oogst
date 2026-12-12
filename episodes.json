@@ -2749,5 +2749,15 @@
     "show": "The Filmcast",
     "episode": "Ep. 904 - Behemoth!",
     "beeld": "https://audioboom.com/i/38227180.jpg"
+  },
+  {
+    "path": "opgedoken/2026-12-11.html",
+    "slug": "opgedoken",
+    "datum": "2026-12-11",
+    "geoogst": "2026-12-12",
+    "type": "opgedoken",
+    "domein": "muziek",
+    "show": "Opgedoken",
+    "episode": "Zeven platen van de zomer van 2023, en een die je nog niet draaide"
   }
 ]
