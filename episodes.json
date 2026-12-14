@@ -2792,5 +2792,16 @@
     "show": "Skip Intro - voor al je tv-serie tips",
     "episode": "De beste tv-series van 2026",
     "beeld": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/42300535/91ccb90dffe18fa7.jpg"
+  },
+  {
+    "path": "the-watch/2026-12-11.html",
+    "slug": "the-watch",
+    "datum": "2026-12-11",
+    "geoogst": "2026-12-14",
+    "type": "kijktips",
+    "domein": "tv",
+    "show": "The Watch",
+    "episode": "‘A Knight of the Seven Kingdoms’ S2 Teaser, ‘Twin Peaks: The Game,’ and ‘The Altruists.’ Plus, Quinn Shephard on Creating ‘The Body.’",
+    "beeld": "https://megaphone-images.spotifycdn.com/podcasts/f78d6b50-7837-11ea-9c78-731a047fd120/image/e73516d5ca8cbb7c529b079efe0580b2.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
   }
 ]
