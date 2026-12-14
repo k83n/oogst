@@ -2824,5 +2824,16 @@
     "domein": "film",
     "show": "Movies Update (The New York Times)",
     "episode": "Movies Update: One of the best performances of the year"
+  },
+  {
+    "path": "i-like-to-watch/2026-12-10.html",
+    "slug": "i-like-to-watch",
+    "datum": "2026-12-10",
+    "geoogst": "2026-12-14",
+    "type": "kijktips",
+    "domein": "tv",
+    "show": "I Like To Watch",
+    "episode": "Dit zijn de beste tv-series van 2026",
+    "beeld": "https://fls-a18d2e25-53c9-4ee0-a1d8-8538ba48b90a.laravel.cloud/articles/01m9fgt5k0tx7cndb5yadgvyas/eKU7suIwhUrwc3dMxCd6fhDhoGAG2g6gM4lQ17hb.png"
   }
 ]
