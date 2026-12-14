@@ -2835,5 +2835,16 @@
     "show": "I Like To Watch",
     "episode": "Dit zijn de beste tv-series van 2026",
     "beeld": "https://fls-a18d2e25-53c9-4ee0-a1d8-8538ba48b90a.laravel.cloud/articles/01m9fgt5k0tx7cndb5yadgvyas/eKU7suIwhUrwc3dMxCd6fhDhoGAG2g6gM4lQ17hb.png"
+  },
+  {
+    "path": "the-big-picture/2026-12-09.html",
+    "slug": "the-big-picture",
+    "datum": "2026-12-09",
+    "geoogst": "2026-12-14",
+    "type": "kijktips",
+    "domein": "film",
+    "show": "The Big Picture",
+    "episode": "The Top Five Movies of 2026",
+    "beeld": "https://megaphone-images.spotifycdn.com/podcasts/c31ba87c-781a-11ea-821b-1fddd08f6464/image/2228f230a71927e99910b49d0e72d423.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
   }
 ]
