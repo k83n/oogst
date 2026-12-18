@@ -2879,5 +2879,16 @@
     "show": "De Videogame Show",
     "episode": "#169 - Heerlijke Show [The Game Awards Special met Bioshock, Witcher 4, God of War Laufey, Judas, Big Walk Statement + De Showies!!!]",
     "beeld": "https://assets.pippa.io/shows/65e06e5abe19080017615433/1709712249377-8111a2d12330f4f1ad8d2fa277ed1adf.jpeg"
+  },
+  {
+    "path": "guardian/2026-12-17.html",
+    "slug": "guardian",
+    "datum": "2026-12-17",
+    "geoogst": "2026-12-18",
+    "type": "kijktips",
+    "domein": "tv",
+    "show": "The Guardian",
+    "episode": "The 50 best TV shows of 2026",
+    "beeld": "https://i.guim.co.uk/img/media/616c3f46755445e7e4b8fc106a5635b8b8bf6cfc/0_220_4000_3201/master/4000.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=13b63745746c4a93b09f0e14292abd8e"
   }
 ]
