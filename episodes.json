@@ -2901,5 +2901,16 @@
     "show": "TV Is Good",
     "episode": "The Best TV of the Year",
     "beeld": "https://assets.pippa.io/shows/69f4aa1b9dcd58edd9e316e9/1778158492973-a6dbfd2d-6d9b-45a2-90a7-b65ddcbc944f.jpeg"
+  },
+  {
+    "path": "the-filmcast/2026-12-15.html",
+    "slug": "the-filmcast",
+    "datum": "2026-12-15",
+    "geoogst": "2026-12-18",
+    "type": "kijktips",
+    "domein": "film tv",
+    "show": "The Filmcast",
+    "episode": "Ep. 905 - The Debut",
+    "beeld": "https://audioboom.com/i/38227180.jpg"
   }
 ]
