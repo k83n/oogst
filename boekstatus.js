@@ -55,8 +55,7 @@
     } else {
       regel.textContent = "Nog niet op mijn leeslijst";
     }
-    b.knop.parentNode.insertBefore(regel, b.knop.previousElementSibling &&
-      b.knop.previousElementSibling.classList.contains("kijk") ? b.knop.previousElementSibling : b.knop);
+    b.knop.parentNode.insertBefore(regel, b.knop);
 
     var na = b.knop;
     function voeg(a) { na.parentNode.insertBefore(a, na.nextSibling); na.parentNode.insertBefore(document.createTextNode(" "), a); na = a; }
