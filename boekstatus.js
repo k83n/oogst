@@ -60,7 +60,11 @@
     var na = b.knop;
     function voeg(a) { na.parentNode.insertBefore(a, na.nextSibling); na.parentNode.insertBefore(document.createTextNode(" "), a); na = a; }
     if (info.readwise) voeg(link(info.readwise, "Readwise"));
-    voeg(link("https://www.goodreads.com/search?q=" +
+    // Direct naar het boek: wat de server weet (Goodreads-ID uit Notion of
+    // het ISBN), anders de link die de kaart zelf meekreeg (oude posts),
+    // anders zoeken.
+    voeg(link(info.goodreads || b.knop.getAttribute("data-goodreads") ||
+      "https://www.goodreads.com/search?q=" +
       encodeURIComponent((b.titel + " " + b.auteur).trim()), "Goodreads"));
     voeg(link("shortcuts://run-shortcut?name=Zoek%20in%20Sequel&input=text&text=" +
       encodeURIComponent(b.titel), "Sequel"));
