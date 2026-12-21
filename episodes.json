@@ -3010,5 +3010,15 @@
     "show": "The Empire Film Podcast",
     "episode": "Riddled With TBD (ft. guest, David Fincher)",
     "beeld": "https://studio-podplay.imgix.net/img/957d0590187dbae2b3fc418b6e0c7193.png?auto=compress&h=1500&w=1500&s=6a762a9b020795352cb68f92dbc69062"
+  },
+  {
+    "path": "movies-update-nyt/2026-12-18.html",
+    "slug": "movies-update-nyt",
+    "datum": "2026-12-18",
+    "geoogst": "2026-12-21",
+    "type": "kijktips",
+    "domein": "film",
+    "show": "Movies Update (The New York Times)",
+    "episode": "Movies Update: Will this be the biggest box office weekend ever?"
   }
 ]
