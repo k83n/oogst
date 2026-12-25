@@ -32,7 +32,7 @@ a.kaart { display:flex; align-items:center; gap:16px; text-decoration:none; back
 a.kaart:hover { border-color:var(--accent); }
 .kaart-beeld { width:52px; height:52px; border-radius:10px; flex:none; object-fit:cover; border:1px solid var(--rand); background:var(--rand); }
 .kaart-inhoud { flex:1; min-width:0; }
-a.kaart .kaart-kop { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+a.kaart .kaart-kop { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 10px; }
 a.kaart .pod { color:var(--accent); font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
 a.kaart .badge { display:inline-flex; align-items:center; gap:5px; color:var(--dim); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; border:1px solid var(--rand); border-radius:999px; padding:2px 9px; white-space:nowrap; }
 a.kaart h2 { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:20px; margin:4px 0 2px; }
@@ -84,8 +84,10 @@ details.shows summary:hover { color:var(--accent); }
 details.shows nav { margin-top:10px; line-height:1.9; }
 /* een concert dat nog moet komen: de enige tegel met een datum eraan */
 a.ingang.straks { border-color:var(--accent); }
-/* op het portaal wordt niet gezocht, dus de telregel is daar lege ruimte */
-.ingangen + .telling { display:none; }
+/* portaal: een lege telregel is lege ruimte */
+.ingangen ~ .telling:empty { display:none; }
+.ingangen ~ .zoek { margin:6px auto 18px; }
+.ingangen ~ .telling:not(:empty) { margin:-8px 0 16px; }
 /* filters bij de kaarten i.p.v. in de kop: links, op één regel, schuifbaar */
 .filters.links { justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; margin:10px -18px 14px; padding:0 18px 2px; scrollbar-width:none; }
 .filters.links::-webkit-scrollbar { display:none; }
@@ -175,7 +177,10 @@ a.kaart.later { display:none; }
   // de zoekindex bevat per post de besproken namen (artiesten, films,
   // games, albums, nummers); zonder die index zoekt het veld alleen op
   // shownaam en afleveringstitel
-  if (veld) {
+  var gevraagd = false, bezig = false;
+  function laadIndex() {
+    if (gevraagd) return;
+    gevraagd = bezig = true;
     fetch('../zoekindex.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
@@ -184,9 +189,12 @@ a.kaart.later { display:none; }
         d.forEach(function (p) {
           index[p.p] = { namen: p.n || [], extra: p.x || [] };
         });
-        if (term) pasToe();
       })
-      .catch(function () { /* stil: zoeken op titel blijft werken */ });
+      .catch(function () { /* stil: zoeken op titel blijft werken */ })
+      .then(function () {
+        bezig = false;
+        if (term) pasToe();
+      });
   }
 
   function norm(s) {
@@ -252,6 +260,7 @@ a.kaart.later { display:none; }
     if (telling) {
       telling.textContent = term
         ? (aantal ? aantal + (aantal === 1 ? ' oogst' : ' oogsten') + ' gevonden'
+                  : bezig ? 'zoeken…'
                   : 'niets gevonden voor “' + veld.value.trim() + '”')
         : '';
     }
@@ -311,6 +320,7 @@ a.kaart.later { display:none; }
       term = norm(veld.value.trim());
       exact = null;
       markeer();
+      laadIndex();
       pasToe();
     });
   }
@@ -346,6 +356,7 @@ a.kaart.later { display:none; }
     veld.value = naam || '';
     term = norm(veld.value.trim());
     markeer();
+    if (term) laadIndex();
     pasToe();
   }
 
