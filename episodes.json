@@ -3020,5 +3020,16 @@
     "domein": "film",
     "show": "Movies Update (The New York Times)",
     "episode": "Movies Update: Will this be the biggest box office weekend ever?"
+  },
+  {
+    "path": "bandsplain/2026-12-23.html",
+    "slug": "bandsplain",
+    "datum": "2026-12-23",
+    "geoogst": "2026-12-25",
+    "type": "muziek",
+    "domein": "muziek",
+    "show": "Bandsplain",
+    "episode": "Favorite Albums of 2026 With Chris Ryan",
+    "beeld": "https://megaphone-images.spotifycdn.com/podcasts/5a6931da-a539-11f0-a327-bb42d980c6cd/image/3f6c560ca10fc0bc4b263aadc99fb931.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
   }
 ]
