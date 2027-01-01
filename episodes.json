@@ -3116,5 +3116,16 @@
     "show": "De Videogame Show",
     "episode": "Let’s GOTY 2026 (deel 1)",
     "beeld": "https://assets.pippa.io/shows/65e06e5abe19080017615433/1709712249377-8111a2d12330f4f1ad8d2fa277ed1adf.jpeg"
+  },
+  {
+    "path": "the-big-picture/2026-12-29.html",
+    "slug": "the-big-picture",
+    "datum": "2026-12-29",
+    "geoogst": "2027-01-01",
+    "type": "kijktips",
+    "domein": "film",
+    "show": "The Big Picture",
+    "episode": "The Top 10 Underseen and Underrated Movies of 2026. Plus: Brad Bird on ‘Ray Gunn’!",
+    "beeld": "https://megaphone-images.spotifycdn.com/podcasts/c31ba87c-781a-11ea-821b-1fddd08f6464/image/619ca7b27d9ff21dd43129cfd44688a1.png?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
   }
 ]
