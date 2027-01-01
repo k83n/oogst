@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="dark" data-onderdeel="oogst">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oogst — Zero to Well-Read</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oogst">
+<meta property="og:title" content="Oogst — Zero to Well-Read">
+<meta property="og:description" content="1 oogst uit Zero to Well-Read, nieuwste eerst.">
+<meta property="og:image" content="https://oogst.k83n.net/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="https://oogst.k83n.net/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" href="https://oogst.k83n.net/favicon.png?v=3">
+<link rel="alternate" type="application/rss+xml" title="Oogst" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://k83n.net/k83n-1.css">
+<style>
+:root { --bg:var(--k-bg,#12100d); --kaart:var(--k-kaart,#1c1915); --rand:var(--k-rand,#2c2822); --tekst:var(--k-tekst,#ece5d8); --dim:var(--k-dim,#a89f8d); --accent:var(--k-accent,#e8b04b); }
+body { margin:0; background:var(--bg); color:var(--tekst); font-family:Inter,-apple-system,"Helvetica Neue",sans-serif; }
+header { padding:46px 20px 20px; text-align:center; background:radial-gradient(ellipse 90% 120% at 50% -20%,#3a2c14 0%,transparent 60%),var(--bg); }
+.logo { width:72px; height:72px; margin:0 auto 10px; display:block; }
+.boventitel { color:var(--accent); font-size:13px; letter-spacing:.25em; text-transform:uppercase; font-weight:600; }
+h1 { margin:8px 0 6px; }
+header p { color:var(--dim); font-size:15px; max-width:520px; margin:0 auto; }
+a.rss { display:inline-flex; align-items:center; margin-top:14px; color:var(--dim); text-decoration:none; font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--rand); border-radius:999px; padding:4px 12px; }
+a.rss:hover { color:var(--accent); border-color:var(--accent); }
+main { max-width:680px; margin:0 auto; padding:14px 18px 60px; }
+a.kaart { display:flex; align-items:center; gap:16px; text-decoration:none; background:var(--kaart); border:1px solid var(--rand); border-radius:14px; padding:16px 18px; margin:12px 0; color:var(--tekst); }
+a.kaart:hover { border-color:var(--accent); }
+.kaart-beeld { width:52px; height:52px; border-radius:10px; flex:none; object-fit:cover; border:1px solid var(--rand); background:var(--rand); }
+.kaart-inhoud { flex:1; min-width:0; }
+a.kaart .kaart-kop { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 10px; }
+a.kaart .pod { color:var(--accent); font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+a.kaart .badge { display:inline-flex; align-items:center; gap:5px; color:var(--dim); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; border:1px solid var(--rand); border-radius:999px; padding:2px 9px; white-space:nowrap; }
+a.kaart h2 { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:20px; margin:4px 0 2px; }
+a.kaart .datum { color:var(--dim); font-size:13.5px; }
+.zoek { margin:18px auto 0; max-width:340px; }
+.zoek input { width:100%; background:var(--kaart); border:1px solid var(--rand); border-radius:999px; color:var(--tekst); font:400 14px Inter,sans-serif; padding:9px 16px; -webkit-appearance:none; }
+.zoek input::placeholder { color:var(--dim); }
+.zoek input:focus { outline:none; border-color:var(--accent); }
+.telling { text-align:center; color:var(--dim); font-size:12.5px; margin-top:10px; min-height:1.2em; }
+.raak { color:var(--dim); font-size:12.5px; margin-top:5px; }
+.raak b { color:var(--accent); font-weight:600; }
+/* stipje vóór de shownaam bij een oogst die nog niet geopend is */
+.nieuw::before { content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-right:7px; vertical-align:2px; }
+.filters { margin-top:20px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+.chip { background:none; cursor:pointer; color:var(--dim); font:600 12.5px Inter,sans-serif; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--rand); border-radius:999px; padding:5px 14px; }
+.chip:hover { color:var(--accent); border-color:var(--accent); }
+.chip.actief { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+.terug { text-align:left; max-width:680px; margin:0 auto 14px; }
+.terug a { color:var(--dim); text-decoration:none; font-size:13.5px; font-weight:500; }
+.terug a:hover { color:var(--accent); }
+.maand { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:15px; color:var(--dim); margin:30px 0 4px; letter-spacing:.04em; text-transform:uppercase; }
+.sterren { color:var(--accent); display:inline-flex; gap:2px; vertical-align:middle; }
+.sterren .k-icoon.vol { fill:currentColor; }
+.archief { text-align:center; color:var(--dim); font-size:13px; margin-top:40px; }
+.archief a { color:var(--dim); text-decoration:underline; text-decoration-color:var(--rand); text-underline-offset:3px; }
+.archief a:hover { color:var(--accent); }
+/* Portaal: de ingangen naast de feed. Alleen de index vult {ingangen}. */
+.ingangen { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:4px 0 26px; }
+a.ingang { display:block; text-decoration:none; color:var(--tekst); background:var(--kaart); border:1px solid var(--rand); border-radius:14px; padding:14px 15px; }
+a.ingang:hover { border-color:var(--accent); }
+a.ingang .teken { color:var(--accent); display:block; line-height:1; }
+a.ingang .teken .k-icoon { width:20px; height:20px; vertical-align:top; }
+/* over de volle breedte: de tegel van een aankomend concert */
+a.ingang.breed { grid-column:1 / -1; }
+a.ingang h2 { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:17px; margin:7px 0 3px; }
+a.ingang p { color:var(--dim); font-size:13px; margin:0; }
+/* Compacte kop op het portaal (de enige pagina met .ingangen): daar kom je
+   voor de oogsten, niet voor de titel. De andere pagina's houden de ruime kop. */
+header p:empty { display:none; }
+body:has(.ingangen) header { padding:26px 20px 8px; }
+body:has(.ingangen) .logo { width:44px; height:44px; margin-bottom:6px; }
+body:has(.ingangen) h1 { font-size:clamp(22px,5.5vw,28px); margin:4px 0 0; }
+/* shows: dicht in rust, één tik om ze te zien */
+details.shows summary { cursor:pointer; list-style:none; display:inline-block; text-decoration:underline; text-decoration-color:var(--rand); text-underline-offset:3px; }
+details.shows summary::-webkit-details-marker { display:none; }
+details.shows summary::after { content:" ▾"; }
+details.shows[open] summary::after { content:" ▴"; }
+details.shows summary:hover { color:var(--accent); }
+details.shows nav { margin-top:10px; line-height:1.9; }
+/* een concert dat nog moet komen: de enige tegel met een datum eraan */
+a.ingang.straks { border-color:var(--accent); }
+/* portaal: een lege telregel is lege ruimte */
+.ingangen ~ .telling:empty { display:none; }
+.ingangen ~ .zoek { margin:6px auto 18px; }
+.ingangen ~ .telling:not(:empty) { margin:-8px 0 16px; }
+/* filters bij de kaarten i.p.v. in de kop: links, op één regel, schuifbaar */
+.filters.links { justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; margin:10px -18px 14px; padding:0 18px 2px; scrollbar-width:none; }
+.filters.links::-webkit-scrollbar { display:none; }
+.filters.links .chip { flex:none; }
+/* zonder concerttegel is .ingangen leeg, maar hij blijft voor de compacte kop */
+.ingangen:empty { margin:0; }
+nav.meer-rij { display:flex; gap:10px; margin:18px 0 0; }
+nav.meer-rij a.meer { margin:0; flex:1; }
+nav.meer-rij a.meer + a.meer { flex:0 0 auto; }
+/* woordwolk in het archief: het script legt de namen neer en zet de hoogte.
+   De starthoogte houdt de plek vrij, anders verspringt de pagina. */
+.wolk { position:relative; max-width:680px; height:350px; margin:18px auto 0; transition:height .35s ease; }
+.wolk.leeg { height:auto; color:var(--dim); font-size:14px; padding:14px 0 4px; }
+.woord { position:absolute; left:0; top:0; box-sizing:border-box; background:none; border:none; cursor:pointer; color:var(--dim); font-family:Fraunces,Georgia,serif; line-height:1.02; padding:4px 5px; border-radius:8px; text-align:center; text-wrap:balance; animation:woord-in .4s ease; transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .2s,color .2s; }
+.woord:hover { color:var(--accent) !important; }
+.wolk.kiest .woord { opacity:.4; }
+.wolk.kiest .woord:hover { opacity:1; }
+.wolk.kiest .woord.actief { opacity:1; color:var(--bg) !important; background:var(--accent); }
+@keyframes woord-in { from { opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .wolk,.woord { animation:none; transition:none; } }
+#zoekveld { scroll-margin-top:calc(var(--k-boven,0px) + 14px); }
+a.wolk-alle { display:inline-block; margin-top:8px; color:var(--dim); font-size:12.5px; text-decoration:underline; text-decoration-color:var(--rand); text-underline-offset:3px; }
+a.wolk-alle:hover { color:var(--accent); }
+a.meer { display:block; text-align:center; margin:18px 0 0; padding:11px 16px; color:var(--dim); text-decoration:none; font-size:14px; font-weight:500; border:1px solid var(--rand); border-radius:999px; }
+a.meer:hover { color:var(--accent); border-color:var(--accent); }
+.sectiekop { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:15px; color:var(--dim); margin:0 0 2px; letter-spacing:.04em; text-transform:uppercase; }
+/* Op het portaal staan álle kaarten in de pagina (zoeken en filteren moeten
+   over het hele jaar werken), maar in rust tonen we alleen de nieuwste —
+   plus wat nog niet geopend is; dat laatste haalt de klasse er in JS af.
+   Let op de selector: 'a.kaart' zet display:flex en wint qua specificiteit
+   van een kale '.later', dus die moet even specifiek zijn. */
+a.kaart.later { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <nav class="terug"><a href="../">← Oogst</a></nav><img class="logo" src="../logo.svg" alt="" width="72" height="72">
+  <div class="boventitel">Oogst</div>
+  <h1>Zero to Well-Read</h1>
+  <p>1 oogst uit Zero to Well-Read, nieuwste eerst.</p>
+  
+  
+  
+</header>
+<main>
+<div class="telling" id="telling"></div>
+<h2 class="maand" id="m-2027-01" data-maand="2027-01">Januari 2027</h2>
+  <a class="kaart" href="2026-12-15.html" data-domein="boeken" data-maand="2027-01">
+    <img class="kaart-beeld" src="https://megaphone-images.spotifycdn.com/podcasts/000d227e-6401-11f0-b195-8ba190ee0673/image/e3fee1181b821790fa7dee74f2a85215.jpg?max-w=3000&amp;max-h=3000&amp;fit=crop&amp;auto=format,compress" alt="" loading="lazy"><div class="kaart-inhoud">
+    <div class="kaart-kop"><span></span><span class="badge">boeken</span></div>
+    <h2>2026 Canon Contenders</h2>
+    <div class="datum">15 december 2026</div>
+    </div>
+  </a>
+</main>
+<script>
+(function () {
+  // 'exact' is de naam uit de wolk; een getypte zoekterm mag een deel zijn
+  var domein = 'alles', term = '', exact = null, index = null;
+  var veld = document.getElementById('zoekveld');
+  var telling = document.getElementById('telling');
+
+  // Tegel van een concert dat inmiddels voorbij is: weg, ook als de pagina
+  // sinds die dag niet opnieuw gebouwd is.
+  var nu = new Date();
+  var vandaag = nu.getFullYear() + '-' + ('0' + (nu.getMonth() + 1)).slice(-2)
+    + '-' + ('0' + nu.getDate()).slice(-2);
+  document.querySelectorAll('[data-tot]').forEach(function (el) {
+    if (el.dataset.tot < vandaag) el.style.display = 'none';
+  });
+
+  // de zoekindex bevat per post de besproken namen (artiesten, films,
+  // games, albums, nummers); zonder die index zoekt het veld alleen op
+  // shownaam en afleveringstitel
+  var gevraagd = false, bezig = false;
+  function laadIndex() {
+    if (gevraagd) return;
+    gevraagd = bezig = true;
+    fetch('../zoekindex.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        index = {};
+        d.forEach(function (p) {
+          index[p.p] = { namen: p.n || [], extra: p.x || [] };
+        });
+      })
+      .catch(function () { /* stil: zoeken op titel blijft werken */ })
+      .then(function () {
+        bezig = false;
+        if (term) pasToe();
+      });
+  }
+
+  function norm(s) {
+    return (s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  }
+
+  function treffers(kaart) {
+    // geeft de namen die matchen, zodat de kaart kan tonen wáárom hij er staat
+    var info = index && index[kaart.getAttribute('href')];
+    if (!info) return [];
+    // uit de wolk: alleen die naam zelf, anders vindt 'War' ook 'Star Wars'
+    if (exact) {
+      return info.namen.filter(function (n) { return norm(n) === exact; });
+    }
+    return info.namen.concat(info.extra).filter(function (n) {
+      return norm(n).indexOf(term) !== -1;
+    });
+  }
+
+  function pasToe() {
+    var zichtbaar = {}, aantal = 0;
+    // In rust (geen zoekterm, geen domeinfilter) toont het portaal alleen de
+    // nieuwste kaarten; zodra er gezocht of gefilterd wordt doet het hele
+    // jaar mee. Op de archief- en showpagina's heeft geen kaart '.later',
+    // dus daar verandert er niets.
+    var rust = !term && domein === 'alles';
+    document.querySelectorAll('a.kaart').forEach(function (k) {
+      var okDomein = domein === 'alles'
+        || k.dataset.domein.split(' ').indexOf(domein) !== -1;
+      var raak = [];
+      var okTerm = !term;
+      if (!okTerm) {
+        // zonder index valt de wolk terug op de tekst van de kaart
+        okTerm = !(exact && index) && norm(k.textContent).indexOf(term) !== -1;
+        raak = treffers(k);
+        if (raak.length) okTerm = true;
+      }
+      var toon = okDomein && okTerm
+        && !(rust && k.classList.contains('later'));
+      // expliciet 'flex', niet '': bij een leegmaken zou de CSS-regel
+      // a.kaart.later een gevonden kaart alsnog verbergen
+      k.style.display = toon ? 'flex' : 'none';
+      if (toon) { zichtbaar[k.dataset.maand] = true; aantal++; }
+
+      var oud = k.querySelector('.raak');
+      if (oud) oud.remove();
+      if (toon && raak.length) {
+        var el = document.createElement('div');
+        el.className = 'raak';
+        el.innerHTML = 'gevonden: <b>' + raak.slice(0, 3).map(function (n) {
+          return n.replace(/[&<>]/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
+          });
+        }).join('</b> · <b>') + '</b>'
+          + (raak.length > 3 ? ' <span>+' + (raak.length - 3) + '</span>' : '');
+        (k.querySelector('.kaart-inhoud') || k).appendChild(el);
+      }
+    });
+    document.querySelectorAll('.maand').forEach(function (h) {
+      h.style.display = zichtbaar[h.dataset.maand] ? '' : 'none';
+    });
+    if (telling) {
+      telling.textContent = term
+        ? (aantal ? aantal + (aantal === 1 ? ' oogst' : ' oogsten') + ' gevonden'
+                  : bezig ? 'zoeken…'
+                  : 'niets gevonden voor “' + veld.value.trim() + '”')
+        : '';
+    }
+  }
+
+  // Nog-niet-geopend-markering. Volledig vanaf de index: een klik op een
+  // kaart telt als gezien, zodat de postpagina's zelf niets hoeven te doen.
+  // Eerste bezoek = nulmeting (alles als gezien wegschrijven), anders zou
+  // het hele archief in één keer als nieuw oplichten.
+  var SLEUTEL = 'oogst:gezien';
+  try {
+    var kaarten = [].slice.call(document.querySelectorAll('a.kaart'));
+    var paden = kaarten.map(function (k) { return k.getAttribute('href'); });
+    var opgeslagen = localStorage.getItem(SLEUTEL);
+    var gezien = opgeslagen ? JSON.parse(opgeslagen) : null;
+    if (!gezien) {
+      localStorage.setItem(SLEUTEL, JSON.stringify(paden));
+    } else {
+      kaarten.forEach(function (k) {
+        if (gezien.indexOf(k.getAttribute('href')) === -1) {
+          var pod = k.querySelector('.pod');
+          if (pod) pod.classList.add('nieuw');
+          // Op het portaal: wat nog niet geopend is hoort zichtbaar te zijn,
+          // ook als het buiten de nieuwste paar valt. Anders verstopt de
+          // inkorting juist datgene waarvoor je kwam.
+          k.classList.remove('later');
+        }
+      });
+      kaarten.forEach(function (k) {
+        k.addEventListener('click', function () {
+          var pad = k.getAttribute('href');
+          if (gezien.indexOf(pad) === -1) {
+            gezien.push(pad);
+            localStorage.setItem(SLEUTEL, JSON.stringify(gezien));
+          }
+        });
+      });
+    }
+  } catch (e) { /* privémodus o.i.d.: dan gewoon geen markering */ }
+
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('.chip').forEach(function (c) {
+        c.classList.toggle('actief', c === chip);
+      });
+      domein = chip.dataset.domein;
+      // een gekozen naam die niet bij het nieuwe filter hoort loslaten
+      if (exact && !wolkLijst().some(function (d) { return norm(d[0]) === exact; })) {
+        kies(null);
+      }
+      tekenWolk();
+      pasToe();
+    });
+  });
+  if (veld) {
+    veld.addEventListener('input', function () {
+      term = norm(veld.value.trim());
+      exact = null;
+      markeer();
+      laadIndex();
+      pasToe();
+    });
+  }
+
+  // ---- Woordwolk (alleen in het archief) ----
+  // Vaakst genoemd in het midden, de rest er zo dicht mogelijk omheen. Wat
+  // niet in het vlak past valt af; namen.html heeft de volledige lijst.
+  var wolk = document.getElementById('namen');
+  var wolkData = document.getElementById('wolk-data');
+  var namen = wolkData ? JSON.parse(wolkData.textContent) : [];
+  var knoppen = {}, punten = null, wolkBreedte = 0;
+
+  function wolkLijst() {
+    return namen.filter(function (d) {
+      return domein === 'alles' || d[2] === domein;
+    });
+  }
+
+  function markeer() {
+    if (!wolk) return;
+    var raak = false;
+    Object.keys(knoppen).forEach(function (naam) {
+      var aan = !!exact && norm(naam) === exact;
+      knoppen[naam].classList.toggle('actief', aan);
+      knoppen[naam].setAttribute('aria-pressed', aan ? 'true' : 'false');
+      raak = raak || aan;
+    });
+    wolk.classList.toggle('kiest', raak);
+  }
+
+  function kies(naam) {
+    exact = naam ? norm(naam) : null;
+    veld.value = naam || '';
+    term = norm(veld.value.trim());
+    markeer();
+    if (term) laadIndex();
+    pasToe();
+  }
+
+  function knop(d) {
+    if (knoppen[d[0]]) return knoppen[d[0]];
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'woord';
+    b.textContent = d[0];
+    b.dataset.naam = d[0];
+    b.title = d[1] + ' oogsten';
+    b.setAttribute('aria-label', d[0] + ', ' + d[1] + ' oogsten');
+    return (knoppen[d[0]] = b);
+  }
+
+  // Legt de lijst met letters tot 'groot' px. Geeft per naam een plek of null.
+  function leg(lijst, breedte, hoogte, groot) {
+    var klein = 13, laag = lijst[lijst.length - 1][1];
+    var bereik = Math.max(1, lijst[0][1] - laag);
+    lijst.forEach(function (d) {
+      var b = knoppen[d[0]], f = (d[1] - laag) / bereik;
+      b.style.width = '';
+      b.style.maxWidth = Math.min(breedte, Math.max(150, breedte * 0.62)) + 'px';
+      b.style.fontSize = (klein + f * (groot - klein)).toFixed(1) + 'px';
+      b.style.fontWeight = Math.round(500 + 200 * Math.min(1, f * 1.6));
+      b.style.color = f > 0.55 ? 'var(--accent)'
+        : 'color-mix(in srgb, var(--tekst) ' + Math.round(Math.min(1, f * 3) * 100)
+          + '%, var(--dim))';
+    });
+    var maten = lijst.map(function (d) {
+      // de regels zelf meten: een afgebroken titel is smaller dan zijn kader
+      var b = knoppen[d[0]], r = document.createRange(), w = 0;
+      r.selectNodeContents(b);
+      [].forEach.call(r.getClientRects(), function (c) { w = Math.max(w, c.width); });
+      return [Math.min(breedte, Math.ceil(w) + 12), b.offsetHeight];
+    });
+    var gelegd = [];
+    return maten.map(function (m) {
+      for (var i = 0; i < punten.length; i++) {
+        var x = punten[i][0] - m[0] / 2, y = punten[i][1] - m[1] / 2;
+        if (x < -breedte / 2 || x + m[0] > breedte / 2
+          || y < -hoogte / 2 || y + m[1] > hoogte / 2) continue;
+        var vrij = true;
+        for (var j = 0; j < gelegd.length; j++) {
+          var g = gelegd[j];
+          if (x < g.x + g.w && x + m[0] > g.x && y < g.y + g.h && y + m[1] > g.y) {
+            vrij = false;
+            break;
+          }
+        }
+        if (vrij) {
+          var plek = { x: x, y: y, w: m[0], h: m[1] };
+          gelegd.push(plek);
+          return plek;
+        }
+      }
+      return null;
+    });
+  }
+
+  function tekenWolk() {
+    if (!wolk || !wolk.clientWidth) return;
+    var breedte = wolk.clientWidth, smal = breedte < 520;
+    var hoogte = smal ? 350 : 400;
+    var lijst = wolkLijst().slice(0, smal ? 42 : 70);
+    var leeg = lijst.length < 6;
+    wolk.classList.toggle('leeg', leeg);
+    if (leeg) {
+      knoppen = {};
+      wolk.style.height = '';
+      wolk.textContent = 'Nog te weinig ' + ({ muziek: 'artiesten', tv: 'series',
+        film: 'films' }[domein] || domein) + ' die vaker langskwamen.';
+      return;
+    }
+    if (!punten || wolkBreedte !== breedte) {
+      // alle plekken in het vlak, van het midden naar buiten; hoogte weegt
+      // zwaarder, anders stapelen brede titels zich tot één kolom
+      punten = [];
+      for (var y = -hoogte / 2; y <= hoogte / 2; y += 3) {
+        for (var x = -breedte / 2; x <= breedte / 2; x += 4) {
+          punten.push([x, y, x * x / (breedte * breedte) + 1.7 * y * y / (hoogte * hoogte)]);
+        }
+      }
+      punten.sort(function (p, q) { return p[2] - q[2]; });
+      wolkBreedte = breedte;
+    }
+    if (!wolk.querySelector('.woord')) wolk.textContent = '';
+    lijst.forEach(function (d) {
+      var b = knop(d);
+      if (b.parentNode === wolk) return;
+      // een nieuwe naam verschijnt op zijn plek, alleen wat blijft schuift
+      b.style.transition = 'none';
+      wolk.appendChild(b);
+    });
+    // Weinig verschil in aantallen hoort geen groot verschil in letters te
+    // geven. Past het bovenste derde niet, dan gaan de letters omlaag.
+    var verschil = lijst[0][1] - lijst[lijst.length - 1][1];
+    var groot = 13 + (smal ? 25 : 31) * Math.min(1, 0.35 + verschil / 9);
+    var plekken;
+    for (var poging = 0; poging < 8; poging++) {
+      plekken = leg(lijst, breedte, hoogte, groot);
+      if (plekken.slice(0, Math.ceil(lijst.length / 3)).every(Boolean)) break;
+      groot = 13 + (groot - 13) * 0.88;
+    }
+    var raak = plekken.filter(Boolean);
+    var boven = Math.min.apply(null, raak.map(function (p) { return p.y; }));
+    var onder = Math.max.apply(null, raak.map(function (p) { return p.y + p.h; }));
+    var blijft = {};
+    lijst.forEach(function (d, i) {
+      var p = plekken[i], b = knoppen[d[0]];
+      if (!p) return;
+      blijft[d[0]] = b;
+      b.style.width = p.w + 'px';
+      b.style.transform = 'translate(' + (p.x + breedte / 2) + 'px,' + (p.y - boven) + 'px)';
+    });
+    Object.keys(knoppen).forEach(function (naam) {
+      if (!blijft[naam]) knoppen[naam].remove();
+    });
+    knoppen = blijft;
+    wolk.offsetWidth;  // de plek vastleggen voordat de overgang weer aan gaat
+    Object.keys(knoppen).forEach(function (naam) {
+      knoppen[naam].style.transition = '';
+    });
+    wolk.style.height = (onder - boven) + 'px';
+    markeer();
+  }
+
+  if (wolk && veld) {
+    wolk.addEventListener('click', function (e) {
+      var w = e.target.closest('.woord');
+      if (!w) return;
+      // nog een keer tikken laat de naam los
+      var aan = exact !== norm(w.dataset.naam);
+      kies(aan ? w.dataset.naam : null);
+      if (aan) veld.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    // pas leggen als het lettertype er is; blijft dat uit, dan met de terugval
+    var wacht = setTimeout(tekenWolk, 1500);
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('600 20px Fraunces').then(function () {
+        clearTimeout(wacht);
+        tekenWolk();
+      });
+    }
+    window.addEventListener('resize', function () {
+      if (wolk.clientWidth !== wolkBreedte) tekenWolk();
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -3094,5 +3094,16 @@
     "domein": "film",
     "show": "Movies Update (The New York Times)",
     "episode": "Movies Update: Your favorite movies of the year"
+  },
+  {
+    "path": "zero-to-well-read/2026-12-15.html",
+    "slug": "zero-to-well-read",
+    "datum": "2026-12-15",
+    "geoogst": "2027-01-01",
+    "type": "leestips",
+    "domein": "boeken",
+    "show": "Zero to Well-Read",
+    "episode": "2026 Canon Contenders",
+    "beeld": "https://megaphone-images.spotifycdn.com/podcasts/000d227e-6401-11f0-b195-8ba190ee0673/image/e3fee1181b821790fa7dee74f2a85215.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
   }
 ]
