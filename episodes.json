@@ -3160,5 +3160,15 @@
     "show": "The Empire Film Podcast",
     "episode": "The Empire Podcast's Review Of 2026",
     "beeld": "https://studio-podplay.imgix.net/img/957d0590187dbae2b3fc418b6e0c7193.png?auto=compress&h=1500&w=1500&s=6a762a9b020795352cb68f92dbc69062"
+  },
+  {
+    "path": "opgedoken/2027-01-01.html",
+    "slug": "opgedoken",
+    "datum": "2027-01-01",
+    "geoogst": "2027-01-01",
+    "type": "opgedoken",
+    "domein": "muziek",
+    "show": "Opgedoken",
+    "episode": "Nieuw werk van The Alchemist en Benny the Butcher, twee uit Bandsplain en vier andere"
   }
 ]
